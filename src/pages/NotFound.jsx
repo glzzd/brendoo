@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useNavigate } from 'react-router-dom';
+import { usePageTitle } from '../hooks/usePageTitle';
 import { Home } from 'lucide-react';
 import LanguageSwitcher from '../components/LanguageSwitcher';
 
@@ -9,9 +10,7 @@ const NotFound = () => {
   const navigate = useNavigate();
 
   // Sayfa başlığını güncelle
-  useEffect(() => {
-    document.title = t('notFoundPageTitle');
-  }, [t]);
+  usePageTitle('notFound');
 
   const handleGoHome = () => {
     navigate('/home');

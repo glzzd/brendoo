@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useNavigate } from 'react-router-dom';
+import { usePageTitle } from '../hooks/usePageTitle';
 import { Button } from '@/components/ui/button';
 import { LogOut, User, Settings, Bell } from 'lucide-react';
 
@@ -9,11 +10,9 @@ const Home = () => {
   const { user, logout } = useAuth();
   const { t } = useLanguage();
   const navigate = useNavigate();
-
+  
   // Sayfa başlığını güncelle
-  useEffect(() => {
-    document.title = t('homePageTitle');
-  }, [t]);
+  usePageTitle('home');
 
   const handleLogout = () => {
     logout();

@@ -7,7 +7,7 @@ const Footer = ({ sidebarOpen }) => {
 
   return (
     <footer
-      className={` mt-auto transition-all duration-300 lg:fixed lg:bottom-0 ${
+      className={`bg-white mt-auto transition-all duration-300 lg:fixed lg:bottom-0 ${
         sidebarOpen ? 'lg:left-64 lg:w-[calc(100%-16rem)]' : 'lg:left-0 lg:w-full'
       }`}
     >
@@ -15,7 +15,7 @@ const Footer = ({ sidebarOpen }) => {
         <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 ">
           <div className="flex w-full items-center justify-between ">
             <div className="flex items-center ">
-              <img src="./metora.png" alt="Logo" className="h-6 w-auto" />
+              <img src="/metora.png" alt="Logo" className="h-6 w-auto" />
             </div>
             <div className="text-sm text-gray-500">
               © {currentYear}{" "}

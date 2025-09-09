@@ -4,6 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import LanguageSwitcher from './LanguageSwitcher';
 import { Button } from '@/components/ui/button';
+import { Link } from 'react-router-dom';
 
 const Header = ({ toggleSidebar, sidebarOpen }) => {
   const { user, logout } = useAuth();
@@ -32,7 +33,7 @@ const Header = ({ toggleSidebar, sidebarOpen }) => {
           </Button>
           
           <div className="flex items-center space-x-2">
-            <img src="./brendoo_logo.svg" alt="Logo" className="h-10 w-auto" />
+           <Link to="/home"> <img src="/brendoo_logo.svg" alt="Logo" className="h-10 w-auto" /></Link>
            
           </div>
         </div>

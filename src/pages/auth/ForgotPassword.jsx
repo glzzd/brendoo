@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useAuth } from "../../contexts/AuthContext";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { Link, useNavigate } from "react-router-dom";
+import { usePageTitle } from "../../hooks/usePageTitle";
 import { Button } from "@/components/ui/button";
 import { Eye, EyeOff, User, Lock, LogIn, SendHorizonal, LucideSend } from "lucide-react";
 import LanguageSwitcher from "../../components/LanguageSwitcher";
@@ -15,6 +16,9 @@ const ForgotPassword = () => {
   const { login } = useAuth();
   const { t, currentLanguage } = useLanguage();
   const navigate = useNavigate();
+  
+  // Sayfa başlığını güncelle
+  usePageTitle('forgotPassword');
 
   // Dil değiştiğinde hata mesajını temizle
   useEffect(() => {
@@ -22,11 +26,6 @@ const ForgotPassword = () => {
       setError("");
     }
   }, [currentLanguage]);
-
-  // Sayfa başlığını güncelle
-  useEffect(() => {
-    document.title = t('loginPageTitle');
-  }, [t]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -62,7 +61,7 @@ const ForgotPassword = () => {
           </div>
           <div className="flex flex-col items-center gap-2">
             <div>
-              <img src="./logo.png" alt="" className="w-75" />
+              <img src="/brendoo_logo.svg" alt="" className="w-75" />
             </div>
             <div>{t('loginToAccount')}</div>
           </div>

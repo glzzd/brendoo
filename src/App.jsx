@@ -8,6 +8,7 @@ import Login from './pages/auth/Login';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import ForgotPassword from './pages/auth/ForgotPassword';
+import StoreList from './pages/stores/StoreList';
 
 function App() {
   return (
@@ -39,8 +40,21 @@ function App() {
                 path="/home" 
                 element={
                   <PrivateRoute>
-                    <MainLayout>
+                    <MainLayout key="home">
                       <Home />
+                    </MainLayout>
+                  </PrivateRoute>
+                } 
+              />
+              
+
+              
+              <Route 
+                path="/stores/list" 
+                element={
+                  <PrivateRoute>
+                    <MainLayout key="stores-list">
+                      <StoreList />
                     </MainLayout>
                   </PrivateRoute>
                 } 
