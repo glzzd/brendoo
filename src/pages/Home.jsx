@@ -20,7 +20,7 @@ const Home = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto">
+    <div className="p-6 space-y-6">
           {/* Welcome Section */}
           <div className="bg-white overflow-hidden shadow rounded-lg mb-6">
             <div className="px-4 py-5 sm:p-6">
